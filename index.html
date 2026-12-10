@@ -110,6 +110,7 @@ img{-webkit-user-drag:none;user-select:none}
 .dri{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:18px;text-align:left;font-size:16px}.dri.on{background:var(--sagebg)}.dri .ico{width:42px;height:42px}
 .dri b{font-weight:600}
 .b-bugs{background:var(--t2)}.b-forage{background:var(--t1)}
+.screen.home{display:flex;flex-direction:column}.screen.home .grid{flex:1;grid-auto-rows:minmax(110px,1fr);margin-bottom:4px}
 </style></head><body>
 <div id="app"><div class="appbar" id="bar"></div><div class="screen" id="screen"></div></div>
 <div class="bd" id="bd"></div><div class="sheet" id="sheet"></div><div id="dbd"></div><aside id="dr"></aside>
@@ -331,7 +332,7 @@ function listNames(){const L=ALLN.filter(e=>matches(e,V.sq)).slice(0,50);
  $("#list").innerHTML=L.map(e=>`<label class="ing"><span class="mut" style="color:var(--ink)">${esc(e)}</span><input class="num" style="width:56%" type="text" data-nm="${esc(e)}" value="${esc(ST.names[e]||"")}" placeholder="${esc(ES[e]||"español")}"></label>`).join("")+(L.length===50?`<div class="mut">Mostrando 50; afina la búsqueda.</div>`:"")}
 // ---- render ----
 function render(){bar();const s=$("#screen");
- s.classList.remove("in");void s.offsetWidth;s.classList.add("in");s.innerHTML={home,crops,fish,bugs,forage,npcs,gift,cook,fest,cal,set:settings}[screen]();s.scrollTop=0;
+ s.classList.toggle("home",screen==="home");s.classList.remove("in");void s.offsetWidth;s.classList.add("in");s.innerHTML={home,crops,fish,bugs,forage,npcs,gift,cook,fest,cal,set:settings}[screen]();s.scrollTop=0;
  ({crops:listCrops,fish:listFish,bugs:listBugs,forage:listForage,npcs:listNpcs,gift:listGift,cook:listCook,set:listNames}[screen]||(()=>{}))()}
 // ---- eventos ----
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,v=t.dataset.v;
